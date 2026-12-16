@@ -58,6 +58,50 @@ small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:
 [hidden]{display:none!important}
 #warning{color:#ffb8ad;margin:12px 0}
 @media(max-width:370px){main{padding-inline:10px}form{padding:12px}#types button{padding:7px;font-size:13px}h2{font-size:17px}#date{width:131px}.brand{letter-spacing:2px}}
+.badge{width:96px;height:96px;display:block;stroke:none;fill:initial}
+.status{display:flex;align-items:center;gap:14px}
+.status>div:last-child{flex:1;min-width:0}
+#rank{font-size:23px;margin:2px 0 3px}
+#xp{color:var(--mint);font-size:14px;overflow-wrap:anywhere}
+.track{height:6px;border-radius:4px;overflow:hidden;background:#37474a;margin-top:8px}
+#bar{height:100%;background:var(--mint)}
+#next{color:#c3d6d0}
+.stats{border-top:1px solid #ffffff20;padding-top:12px;margin-top:14px;gap:18px;justify-content:space-between}
+.stats output{font-size:28px}
+.stats div{min-width:0;font-size:13px}
+#times{grid-template-columns:repeat(5,1fr)}
+#minutes{grid-column:1/-1;background:#101519;margin-top:3px}
+#minutes:focus{outline:2px solid var(--mint)}
+#types{margin-bottom:15px}
+#types button{padding-inline:7px;gap:5px}
+.collection,.calendar{border:1px solid #293237;border-radius:16px;background:#151a1e;margin:12px 0;padding:12px}
+.collection summary{justify-content:space-between;padding:0 4px;color:#eff4f5;font-size:16px}
+.collection summary:after{content:'＋';color:var(--soft)}
+.collection[open] summary:after{content:'−'}
+#earned{margin-left:auto;color:var(--mint)}
+#ladder,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+#ladder>div,.tile{background:#1d252a;border-radius:10px;padding:8px 0;font-size:13px}
+#ladder .badge{width:100%;height:auto}
+.tiles{grid-template-columns:repeat(4,1fr)}
+.tile{display:flex;align-items:center;justify-content:center;gap:5px;color:#aab6bb;font-size:15px;min-height:44px}
+.tile svg{width:16px}
+.won{background:#203b33;color:var(--mint)}
+h3{font-size:15px;margin:16px 0 8px}
+#awards p,#daily p{margin:14px 0 4px}
+.week,#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.week{margin:14px 0 6px;color:var(--soft);font-size:12px}
+#days button{padding:0;min-height:40px;border:0;background:transparent;color:#bec8ce}
+#days .active{background:#25473c;color:var(--mint);font-weight:bold}
+#days [aria-current]{text-decoration:underline;text-underline-offset:4px}
+#days [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--mint)}
+#month::first-letter{text-transform:uppercase}
+#prev,#forward{width:44px;font-size:22px}
+#now{background:transparent;color:var(--mint);border:0}
+.calendar .row+.row{margin-top:5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#workout{margin-bottom:12px}
+#historyTitle{margin-top:24px}
+@media(max-width:370px){.hero{padding:12px}.status{gap:7px}.badge{width:78px;height:78px}#rank{font-size:19px}#ladder>div{font-size:11px}.stats{gap:10px}.calendar{padding:9px}}
 </style>
 <main>
 <header>
@@ -71,7 +115,10 @@ small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:
 <svg id="ridge" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="fade"><stop stop-color="#73e8b3" stop-opacity="0"/><stop offset="1" stop-color="#73e8b3" stop-opacity=".64"/></linearGradient></defs>
 <g stroke="url(#fade)" id="lines"></g></svg>
-<div class="eyebrow">За всё время</div>
+<div class="status"><div id="crest"></div><div>
+<div class="eyebrow" id="level"></div><h2 id="rank"></h2><strong id="xp"></strong>
+<div class="track"><div id="bar"></div></div><small id="next"></small>
+</div></div>
 <div class="stats"><div><output id="count">0</output>Тренировки</div><div><output id="total">0</output>Минуты активности</div></div>
 </section>
 <p id="warning" role="alert" hidden></p>
@@ -79,11 +126,18 @@ small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:
 <div class="row"><h2 id="title">Новая тренировка</h2><input id="date" type="date" aria-label="Дата тренировки" required></div>
 <div id="types" role="group" aria-label="Активность"></div>
 <label for="minutes">Длительность, мин</label>
-<div id="times"><input type="text" inputmode="numeric" id="minutes" pattern="[0-9]+" placeholder="Своя" required></div>
+<div id="times"><input type="text" inputmode="numeric" id="minutes" pattern="[0-9]+" placeholder="Ввести своё время в минутах" required></div>
 <div class="actions"><button type="button" id="cancel" hidden>Отмена</button><button id="save">＋ Добавить тренировку</button></div>
 <button type="button" id="remove" hidden>Удалить тренировку</button>
 </form>
-<h2>История</h2>
+<details class="collection"><summary>Достижения <span id="earned"></span></summary><div id="awards"></div></details>
+<details class="collection"><summary>Ангельские ранги</summary><div id="ladder"></div></details>
+<section class="calendar">
+<div class="row"><h2>Календарь</h2><button id="now">Сегодня</button></div>
+<div class="row"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month" aria-live="polite"></strong><button id="forward" aria-label="Следующий месяц">›</button></div>
+<div class="week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+<div id="days"></div><div id="daily" aria-live="polite"></div></section>
+<h2 id="historyTitle">История</h2>
 <div id="history"></div>
 </main>
 <script>
@@ -161,7 +215,7 @@ for(const [id,[name,path]] of Object.entries(types)){
 function highlight(){
  for(const b of $('times').querySelectorAll('button'))b.setAttribute('aria-pressed',minutes.value===b.value);
 }
-for(const n of [10,15,20,30]){
+for(const n of [10,15,20,23,30]){
  const b=document.createElement('button');
  b.type='button';b.textContent=b.value=n;
  b.onclick=()=>{minutes.value=n;highlight()};
@@ -174,7 +228,9 @@ function reset(i=-1){
  $('title').textContent=row?'Изменить запись':'Новая тренировка';
  $('save').textContent=row?'Сохранить':'＋ Добавить тренировку';
  $('cancel').hidden=$('remove').hidden=!row;
- choose(row?.type||entries[0]?.type||'treadmill');
+ const current=['treadmill','walk','light'];
+ for(const b of $('types').children)b.hidden=!current.includes(b.value)&&b.value!==row?.type;
+ choose(row?.type||entries.find(r=>current.includes(r.type))?.type||'treadmill');
  minutes.value=row?.minutes||'';highlight();
  date.value=row?.date||today();
 }
@@ -189,22 +245,181 @@ $('workout').onsubmit=e=>{
  if(!validDate(date.value)){alert('Проверь дату тренировки.');return}
  const row={type:selected,date:date.value,minutes:n}, next=entries.slice();
  if(editing<0)next.unshift(row);else next[editing]=row;
- minutes.blur();commit(next);
+ minutes.blur();month=row.date.slice(0,7);picked=row.date;commit(next);
 };
 const format=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+// Симметричная пиксельная миниатюра на сетке 57 × 57.
+function emblem(n){
+ const a=Array.from({length:57},()=>Array(57).fill(''));
+ const silver=['#303f5b','#667993','#a6bdd1','#e6f4ff','#ffffff'];
+ const gold=n<2?silver:['#653647','#b87139','#f6ac44','#ffe48a','#fffce1'];
+ const jewel=['99b7d1','70dcee','4ad8c0','629dff','9580ff','ef719b','ff944b','6df4ed','ff455c'][n];
+ const gems=['#302243','#583864','#'+jewel,'#fff5ce','#ffffff'];
+ const plumes=[silver,silver,silver,['#263773','#4366af','#73b6ed','#bdedff','#fff'],['#332660','#7353b5','#b899ff','#e4dfff','#fff'],['#5d2656','#ae416b','#ff9191','#ffe1c1','#fff'],gold,['#203d66','#267691','#56dada','#bcfffc','#fff'],['#69174a','#bf2851','#ff6452','#ffbc65','#fffad6']][n];
+ function dot(x,y,c){
+  x=Math.round(Math.abs(x));y=Math.round(y);
+  if(x<=28&&a[y])a[y][28+x]=a[y][28-x]=c;
+ }
+ function line(x,y,u,v,c){
+  const k=Math.max(Math.abs(x-u),Math.abs(y-v),1);
+  for(let i=0;i<=k;i++)dot(x+(u-x)*i/k,y+(v-y)*i/k,c);
+ }
+ function ring(y,w,h,p){
+  for(let j=0;j<=180;j++){
+   const t=Math.PI*j/180;
+   dot(w*Math.sin(t),y+h*Math.cos(t),p[j<80?2:4]);
+  }
+ }
+ function star(x,y,r,p){
+  line(x-r+1,y,x+r-1,y,p[2]);line(x,y-r,x,y+r,p[3]);dot(x,y,p[4]);
+ }
+ function gem(x,y,w,h,p){
+  for(let j=-h;j<=h;j++){
+   const r=Math.round(w*(1-Math.abs(j)/h));
+   for(let i=-r;i<=r;i++)dot(x+i,y+j,p[Math.abs(i)===r?0:j<0?(i<=0?4:3):i<=0?2:1]);
+  }
+ }
+ function wing(x,y,tip,top,count,p,down=false){
+  const s=down?-1:1;
+  for(let f=count-1;f>=0;f--){
+   const X=tip-f*2,Y=top+s*f*5,B=y+s*f*2;
+   for(let j=X;j>=x;j--){
+    const t=(j-x)/(X-x),edge=B+(Y-B)*(down?Math.sqrt(t):t*t);
+    const w=Math.min(5,Math.round((1-t)*13)+1);
+    for(let k=w;k>=0;k--)dot(j,edge+(down?1:s)*k,p[k===w?0:k===0?4:k===1?3:k===w-1?1:2]);
+   }
+  }
+ }
+ if(n>=3)ring(28,10+n,10+n,gold);
+ if(n>=6){ring(28,13+n,13+n,gold);star(0,5,4,gold);star(23,39,2,gold)}
+ if(n>=4)wing(3,31,16+n,46+Math.floor(n/2),3,n===8?plumes:silver,true);
+ if(n>=7)wing(4,26,27,22,3,n===8?gold:silver);
+ wing(3,26,17+n,18-2*n,3+(n>1?1:0),plumes);
+ if(n>=2){
+  line(4,29,12,24,gold[1]);line(4,28,12,23,gold[3]);
+  gem(11,24,2,3,gold);
+ }
+ if(n>=5){star(13,9,3,gold);gem(0,45,3,6,gold);gem(0,45,2,4,gems)}
+ ring(17-n,5+Math.floor(n/2),2,gold);
+ if(n>=3)ring(13-n,4,1,gold);
+ const w=4+Math.floor(n/2);
+ gem(0,29,w,w+4,gold);
+ gem(0,28,w-1,w+1,gems);
+ if(n>=1){line(0,23,0,34,gold[3]);line(0,27,3,27,gold[4]);dot(0,26,'#fff')}
+ if(n>=4){gem(0,18,3,5,gold);gem(0,18,2,3,gems)}
+ if(n>=6){gem(16,31,3,4,gold);gem(16,31,2,3,gems);star(6,47,2,gold)}
+ if(n>=7){
+  for(let x=0;x<=6;x++){
+   const h=Math.round(Math.sqrt(36-x*x)*.62);
+   line(x,28-h,x,28+h,'#fff7de');dot(x,28-h,gold[2]);dot(x,28+h,gold[2]);
+  }
+  gem(0,28,4,5,gems);line(0,26,0,30,'#221731');dot(1,27,'#fff');
+ }
+ if(n===8){star(0,53,3,gold);star(26,14,2,gems);gem(8,38,2,4,gold);gem(0,9,2,4,gems)}
+ const paths={};
+ a.forEach((row,y)=>{for(let x=0;x<57;){
+  const color=row[x],start=x++;
+  while(x<57&&row[x]===color)x++;
+  if(color)paths[color]=(paths[color]||'')+'M'+start+' '+y+'h'+(x-start)+'v1h-'+(x-start)+'z';
+ }});
+ return '<svg class="badge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 57" shape-rendering="crispEdges" aria-hidden="true">'+Object.entries(paths).map(([c,d])=>'<path fill="'+c+'" d="'+d+'"/>').join('')+'</svg>';
+}
+const ranks=['Ангел','Архангел','Начало','Власть','Сила','Господство','Престол','Херувим','Серафим'];
+const floors=ranks.map((_,i)=>30*(2**i-1));
+const badges=ranks.map((_,i)=>emblem(i));
+const targets=[[1,5,10,25,50,100,250,500],[1,5,10,25,50,100],[2,3,5,7,14]];
+function stats(rows){
+ const xp=rows.reduce((s,r)=>s+r.minutes,0);
+ const level=floors.filter(x=>x<=xp).length;
+ const days=new Set(rows.map(r=>r.date));
+ let best=0,last=-Infinity,run=0;
+ for(const d of [...days].sort()){
+  const day=Date.parse(d+'T00:00:00Z')/86400000;
+  run=day===last+1?run+1:1;
+  best=Math.max(run,best);
+  last=day;
+ }
+ const values=[rows.length,xp/60,best];
+ const earned=targets.map((group,i)=>group.map(t=>values[i]>=t));
+ const next=floors[level],base=floors[level-1];
+ return {xp,level,days,best,earned,next,progress:next?(xp-base)/(next-base):1};
+}
+function showStats(s){
+ const i=s.level-1;
+ $('crest').innerHTML=badges[i];
+ $('level').textContent='Уровень '+s.level;
+ $('rank').textContent=ranks[i];
+ $('xp').textContent=s.xp.toLocaleString('ru-RU')+' XP';
+ $('bar').style.width=(s.progress*100)+'%';
+ $('next').textContent=s.next?'До уровня '+(s.level+1)+' осталось '+(s.next-s.xp)+' XP':'Высший ранг';
+ $('earned').textContent=s.earned.flat().filter(Boolean).length+' / 19';
+ $('awards').innerHTML=targets.map((group,k)=>{
+  const label=['Тренировки','Часы активности','Дни подряд'][k];
+  return '<h3>'+label+'</h3><div class="tiles">'+group.map((n,j)=>{
+   const open=s.earned[k][j];
+   const sign=open?'M5 12l5 5L20 6':'M6 10h12v10H6ZM8 10V7a4 4 0 0 1 8 0v3';
+   return '<div class="tile '+(open?'won':'')+'">'+icon(sign)+n+'<span class="sr">'+(open?' открыто':' закрыто')+'</span></div>';
+  }).join('')+'</div>';
+ }).join('')+'<p>Лучшая серия — '+s.best+' дн. Перерыв не меняет рекорд.</p>';
+}
+$('ladder').innerHTML=ranks.map((r,i)=>'<div>'+badges[i]+r+'<small>'+floors[i]+' XP</small></div>').join('');
+let month=today().slice(0,7),picked='',activeDays=new Set();
+function calendarInfo(m){
+ const first=new Date(m+'-01T00:00:00Z');
+ const offset=(first.getUTCDay()+6)%7;
+ const end=new Date(first);
+ end.setUTCMonth(end.getUTCMonth()+1,0);
+ return {first,offset,length:end.getUTCDate()};
+}
+function moveMonth(step){
+ const {first}=calendarInfo(month);
+ first.setUTCMonth(first.getUTCMonth()+step);
+ if(first.getUTCFullYear()<1||first.getUTCFullYear()>9999)return;
+ month=first.toISOString().slice(0,7);picked='';drawMonth();
+}
+$('prev').onclick=()=>moveMonth(-1);
+$('forward').onclick=()=>moveMonth(1);
+$('now').onclick=()=>{picked=today();month=picked.slice(0,7);drawMonth()};
+function drawMonth(){
+ const {first,offset,length}=calendarInfo(month);
+ $('month').textContent=first.toLocaleDateString('ru-RU',{year:'numeric',month:'long',timeZone:'UTC'});
+ const grid=$('days');grid.textContent='';
+ const now=today();
+ for(let d=1;d<=length;d++){
+  const iso=month+'-'+String(d).padStart(2,'0'),b=document.createElement('button');
+  if(d===1)b.style.gridColumnStart=offset+1;
+  b.textContent=d;
+  if(activeDays.has(iso))b.className='active';
+  b.setAttribute('aria-label',format.format(new Date(iso+'T12:00:00'))+(activeDays.has(iso)?', есть тренировки':''));
+  if(iso===now)b.setAttribute('aria-current','date');
+  b.setAttribute('aria-pressed',iso===picked);
+  b.onclick=()=>{picked=picked===iso?'':iso;drawMonth()};
+  grid.append(b);
+ }
+ const panel=$('daily');panel.textContent='';panel.hidden=!picked;
+ if(!picked)return;
+ const rows=entries.map((r,i)=>({...r,i})).filter(r=>r.date===picked);
+ const info=document.createElement('p');
+ info.textContent=format.format(new Date(picked+'T12:00:00'))+' · '+(rows.length?rows.reduce((a,r)=>a+r.minutes,0)+' мин':'Нет записей');
+ panel.append(info);
+ rows.forEach(r=>appendEntry(panel,r));
+}
 function render(){
+ const s=stats(entries);
+ activeDays=s.days;showStats(s);drawMonth();
  $('count').textContent=entries.length;
- $('total').textContent=entries.reduce((s,r)=>s+r.minutes,0).toLocaleString('ru-RU');
+ $('total').textContent=s.xp.toLocaleString('ru-RU');
  const list=$('history');list.textContent='';
  if(blocked)return;
  if(!entries.length)list.innerHTML='<div class="empty">'+icon('M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16M9 15h6m-3-3v6')+'<p>Здесь появится первая тренировка.</p></div>';
- entries.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{
+ entries.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>appendEntry(list,r));
+}
+function appendEntry(list,r){
   const [name,path]=types[r.type],b=document.createElement('button');
   b.className='entry';
   b.innerHTML=icon(path)+'<span>'+name+'<small>'+format.format(new Date(r.date+'T12:00:00'))+'</small></span>'+r.minutes+' мин'+icon('M4 16 16 4l4 4L8 20H4ZM14 6l4 4');
   b.onclick=()=>{reset(r.i);$('workout').scrollIntoView({block:'center'})};
   list.append(b);
- });
 }
 $('export').onclick=()=>{
  const link=document.createElement('a');
@@ -221,7 +436,7 @@ $('file').onchange=async e=>{
  let rows;
  try{rows=decode(await file.text())}
  catch{alert('Файл не является корректной копией ASCENSION. История сохранена без изменений.');return}
- if(confirm('Записей в копии — '+rows.length+'. Заменить всю текущую историю?'))commit(rows,true);
+ if(confirm('Записей в копии — '+rows.length+'. Заменить всю текущую историю?')){picked='';month=today().slice(0,7);commit(rows,true)}
 };
 document.addEventListener('click',e=>{if(!$('backup').contains(e.target))$('backup').open=false});
 load();
