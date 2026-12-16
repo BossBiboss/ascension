@@ -2,124 +2,167 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c1012">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#090a0d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>ASCENSION</title>
 <style>
+:root{color-scheme:dark;--gold:#dcc292;--soft:#abaeb9;--line:#39393f;--serif:Georgia,'Times New Roman',serif;--panel:linear-gradient(115deg,#1b1b20,#111216 65%,#19191e)}
 *{box-sizing:border-box}
-:root{color-scheme:dark;--mint:#a3f4cc;--line:#30383c;--soft:#aab6bb}
-body{margin:0;background:#0c1012;color:#f5f8f9;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{width:min(100%,600px);margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(38px + env(safe-area-inset-bottom))}
-header,.row,button,.brand,summary{display:flex;align-items:center}
-header,.row{justify-content:space-between;gap:8px}
-header{margin-bottom:14px}
-.brand{font-size:16px;letter-spacing:3px;font-weight:750;gap:9px}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.brand svg{color:var(--mint);width:32px;height:32px}
-button,input,summary{color:inherit;font:inherit;min-height:44px;border-radius:12px;min-width:0}
-button,summary{cursor:pointer;touch-action:manipulation;justify-content:center;gap:7px;font-size:14px;font-weight:550}
-button,input{background:#1d2428;border:1px solid var(--line);padding:8px 11px}
-button:active{opacity:.72}
-button[aria-pressed=true]{background:#203b33;color:var(--mint);border-color:#78c7a6}
-summary{list-style:none;padding:0 10px;color:var(--soft);font-size:13px}
+body{margin:0;color:#e8e7e7;background:radial-gradient(ellipse at 50% 140px,#23232b,transparent 440px),#090a0d;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,560px);margin:auto;padding:calc(8px + env(safe-area-inset-top)) 14px calc(38px + env(safe-area-inset-bottom))}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.brand,.row,button,summary,.xpRow,.stats,.eyebrow,.actions{display:flex;align-items:center;gap:8px}
+header,.row,.xpRow{justify-content:space-between}
+header{margin:0 0 10px}
+.brand{font:600 19px var(--serif);letter-spacing:3px;color:#eeebe4}
+.brand svg{height:42px;width:50px;color:#e5dfd1;stroke-width:1.3}
+button,input,summary{font:inherit;color:inherit;min-width:0;min-height:44px}
+button,input{background:linear-gradient(#24252c,#1b1b21);border:1px solid #414149;padding:8px 10px;border-radius:6px;box-shadow:inset 0 1px #ffffff08}
+button,summary{cursor:pointer;touch-action:manipulation;justify-content:center;font-size:14px;font-weight:550}
+button:active{opacity:.76}
+button[aria-pressed=true]{color:#ffe8b9;border-color:#b29a70;background:linear-gradient(#423827,#29241f);box-shadow:inset 0 0 0 2px #191713}
+:focus-visible{outline:2px solid #f5d399;outline-offset:2px}
+summary{list-style:none;padding:0 6px;color:#cac9d0}
 summary::-webkit-details-marker{display:none}
 details{position:relative}
-aside{position:absolute;z-index:2;right:0;top:100%;width:min(310px,88vw);padding:16px;background:#1a2226;border:1px solid #444f54;border-radius:16px;box-shadow:0 15px 40px #000b}
+aside{position:absolute;z-index:5;right:0;top:100%;width:min(310px,88vw);padding:16px;background:#1a1b21;border:1px solid #706551;border-radius:8px;box-shadow:0 15px 40px #000b}
 aside button{flex:1}
-p{margin:0;color:var(--soft);font-size:14px}
+p{margin:0;color:#b9bac3;font-size:14px}
 aside p{margin:8px 0 16px}
-.hero{isolation:isolate;position:relative;overflow:hidden;padding:18px;border:1px solid #31453f;border-radius:20px;background:linear-gradient(115deg,#182324,#122622)}
-#ridge{position:absolute;right:0;bottom:0;width:100%;height:100%;z-index:-1;stroke-width:1}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:650;color:var(--mint)}
-.stats{display:flex;gap:clamp(28px,10vw,62px);margin-top:16px;flex-wrap:wrap}
-.stats div{font-size:14px;color:#d0dcd9}
-output{display:block;color:white;font-size:38px;line-height:1.15;letter-spacing:-1px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-form{margin:16px 0 24px;padding:16px;border-radius:20px;background:#151a1e;border:1px solid #252c30}
-h2{font-size:19px;letter-spacing:-.4px;margin:0;font-weight:650}
+.hero,form,.calendar,.collection{position:relative;isolation:isolate;border:1px solid #434249;border-radius:9px;background:var(--panel);box-shadow:0 5px 15px #0003,inset 0 1px #ffffff0a}
+.hero{--tone:#d1d8e6;--glow:#c4cdee26;overflow:hidden;text-align:center;padding:0 22px 16px;background:radial-gradient(ellipse at 50% 81px,var(--glow),transparent 58%),linear-gradient(#111218,#1a1a21 63%,#101115);border:1px solid #77716a}
+.hero:before,.hero:after,.corners,.abbey{position:absolute;pointer-events:none}
+.hero:before{content:"";inset:5px;border:1px solid var(--tone);opacity:.28;border-radius:5px}
+.hero:after{content:"";inset:0;background-image:url(data:image/png;base64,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);opacity:.055;z-index:-1}
+.abbey{width:100%;height:207px;top:0;left:0;z-index:-2;color:var(--tone);stroke:none}
+.corners{inset:5px;background:linear-gradient(90deg,var(--tone),transparent 13%,transparent 87%,var(--tone)) top/100% 1px,linear-gradient(90deg,var(--tone),transparent 13%,transparent 87%,var(--tone)) bottom/100% 1px,linear-gradient(var(--tone),transparent 15%,transparent 85%,var(--tone)) left/1px 100%,linear-gradient(var(--tone),transparent 15%,transparent 85%,var(--tone)) right/1px 100%;background-repeat:no-repeat}
+.badge{width:100%;height:auto;stroke:none;fill:initial}
+#crest{height:161px;display:grid;justify-items:center;align-items:start}
+#crest .badge{height:171px;width:171px;filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 10px var(--glow))}
+.hero.exalted #crest .badge{height:180px;width:180px;margin-top:-3px}
+.hero.exalted #crest{height:184px}
+.hero.exalted{border-color:var(--tone)}
+.eyebrow{justify-content:center;letter-spacing:2.6px;text-transform:uppercase;font-size:11px;font-weight:650;color:var(--tone)}
+.eyebrow:before,.eyebrow:after{content:"";width:57px;height:1px;background:linear-gradient(90deg,transparent,var(--tone))}
+.eyebrow:after{transform:rotate(180deg)}
+h2,h3{font:normal 21px/1.15 var(--serif);margin:0;color:#f5f0e7}
+#rank{margin:4px 0 12px;color:#fff9ed;font:normal 32px/1.14 var(--serif);letter-spacing:1.8px;text-shadow:0 0 18px var(--glow)}
+.xpRow{font-size:14px;text-align:left;flex-wrap:wrap;gap:3px}
+#xp{color:var(--tone);overflow-wrap:anywhere}
+small{display:block;color:var(--soft);font-size:13px;font-weight:400}
+#next{font-size:12px;color:#c4c2c7}
+.track{margin:8px 3px 14px;border:1px solid #716958;box-shadow:0 0 0 2px #101014;background:#06070b;height:9px;position:relative}
+.track:before,.track:after,.stats i{content:"";width:9px;height:9px;background:#262127;border:1px solid #dbbd86;transform:rotate(45deg);box-shadow:inset 0 0 0 2px #171519}
+.track:before,.track:after{position:absolute;top:-2px;left:-5px;background:var(--tone)}
+.track:after{right:-5px;left:auto}
+#bar{height:100%;background:linear-gradient(180deg,#fff9e6,var(--tone) 42%,#9f8155);box-shadow:0 0 10px var(--glow)}
+.stats{justify-content:center;color:#bbbcc6;font-size:13px}
+.stats div{flex:1;min-width:0}
+.stats i{width:7px;height:7px}
+output{display:block;font:normal 25px var(--serif);color:#f3f0e9;overflow-wrap:anywhere}
+form,.calendar,.collection{margin:12px 0;padding:14px}
 input{font-size:16px}
-#date{width:140px;padding:6px;color:#d5dde0;text-align:center;background:transparent}
+#date{width:138px;padding:4px;text-align:center;background:#131419}
 input::-webkit-date-and-time-value{text-align:center}
-#types{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
-#types button{flex:auto}
-label{display:block;color:#cad2d6;font-weight:500;font-size:14px;margin-bottom:9px}
-#times{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:6px}
-#minutes{width:100%;text-align:center;padding:4px}
-::placeholder{color:var(--soft);opacity:1;font-size:14px}
-.actions{display:flex;gap:8px;margin-top:18px}
-#save{background:var(--mint);color:#0e221c;font-size:16px;min-height:50px;flex:1;font-weight:650;border:0}
-#history{margin:8px 0}
-.entry{background:none;border:0;border-bottom:1px solid #252c30;border-radius:0;text-align:left;width:100%;padding:13px 0;gap:10px;font-size:15px}
-.entry span{flex:1}
-small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:3px}
-.entry svg:first-child,.empty svg{color:var(--mint);background:#192925;padding:9px;border-radius:12px;width:39px;height:39px}
-.entry svg:last-child{width:17px;color:var(--soft)}
-.empty{display:flex;gap:12px;align-items:center;padding:16px 0}
-#remove{width:100%;background:none;color:#ffa9a9;margin-top:12px}
-[hidden]{display:none!important}
-#warning{color:#ffb8ad;margin:12px 0}
-@media(max-width:370px){main{padding-inline:10px}form{padding:12px}#types button{padding:7px;font-size:13px}h2{font-size:17px}#date{width:131px}.brand{letter-spacing:2px}}
-.badge{width:96px;height:96px;display:block;stroke:none;fill:initial}
-.status{display:flex;align-items:center;gap:14px}
-.status>div:last-child{flex:1;min-width:0}
-#rank{font-size:23px;margin:2px 0 3px}
-#xp{color:var(--mint);font-size:14px;overflow-wrap:anywhere}
-.track{height:6px;border-radius:4px;overflow:hidden;background:#37474a;margin-top:8px}
-#bar{height:100%;background:var(--mint)}
-#next{color:#c3d6d0}
-.stats{border-top:1px solid #ffffff20;padding-top:12px;margin-top:14px;gap:18px;justify-content:space-between}
-.stats output{font-size:28px}
-.stats div{min-width:0;font-size:13px}
-#times{grid-template-columns:repeat(5,1fr)}
-#minutes{grid-column:1/-1;background:#101519;margin-top:3px}
-#minutes:focus{outline:2px solid var(--mint)}
-#types{margin-bottom:15px}
-#types button{padding-inline:7px;gap:5px}
-.collection,.calendar{border:1px solid #293237;border-radius:16px;background:#151a1e;margin:12px 0;padding:12px}
-.collection summary{justify-content:space-between;padding:0 4px;color:#eff4f5;font-size:16px}
-.collection summary:after{content:'＋';color:var(--soft)}
-.collection[open] summary:after{content:'−'}
-#earned{margin-left:auto;color:var(--mint)}
-#ladder,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
-#ladder>div,.tile{background:#1d252a;border-radius:10px;padding:8px 0;font-size:13px}
-#ladder .badge{width:100%;height:auto}
+#types,#times,.tiles,#ladder,.week,#days{display:grid;gap:6px;text-align:center}
+#types,#ladder{grid-template-columns:repeat(3,minmax(0,1fr))}
+#types{margin:13px 0 15px}
+#types button{flex-direction:column;font-size:13px;line-height:1.18;padding:9px 2px;gap:6px;justify-content:flex-start}
+#types button svg{width:25px;height:25px}
+label{display:block;color:#ceced6;font-weight:500;font-size:14px;margin-bottom:8px}
+#times{grid-template-columns:repeat(5,minmax(0,1fr))}
+#minutes{grid-column:1/-1;width:100%;text-align:center;background:#0e0e12}
+::placeholder{color:#a7a8b2;opacity:1;font-size:14px}
+.actions{margin-top:12px}
+#save{background:linear-gradient(110deg,#b99a66,#e7d2a7 50%,#c2a474);color:#211b14;font-size:16px;min-height:49px;flex:1;font-weight:650;border:1px solid #f1d7a4;box-shadow:inset 0 0 0 2px #58422680}
+#remove{width:100%;background:none;color:#edb3ab;margin-top:12px}
+.collection{padding:5px 10px}
+.collection summary{justify-content:space-between;color:#ebe6da;font:19px var(--serif);min-height:48px}
+.collection summary svg{color:var(--gold);width:23px;height:23px}
+.collection summary:after{content:'⌄';margin-left:auto;color:var(--gold);font:20px sans-serif;line-height:1;padding-bottom:6px}
+.collection[open] summary:after{transform:rotate(180deg)}
+#earned{margin-left:auto;color:var(--gold);font:14px sans-serif}
+#earned+span{display:none}
+.collection:first-of-type summary:after{margin-left:4px}
+#ladder,#awards{border-top:1px solid var(--line);padding:12px 0}
+#ladder>div,.tile{position:relative;background:linear-gradient(#15151b,#0d0e12);border:1px solid #37373e;border-radius:5px;padding:4px 0 9px;color:#adb0ba;font:15px var(--serif)}
+#ladder .badge{display:block}
+#ladder small{font:12px sans-serif;margin-top:4px}
+#ladder .locked svg,.tile:not(.won) svg{filter:grayscale(1);opacity:.5}
+#ladder .unlocked,.won,#ladder .current{color:#f3d9a8;border-color:#786349;background:radial-gradient(ellipse at 50% 35%,#443728,#1c1a19 75%)}
+#ladder .current{border:1px solid var(--gold);box-shadow:inset 0 0 0 3px #201c19,inset 0 0 0 4px #a48b56}
+#ladder .current:before,.won:before{content:'✦';position:absolute;top:3px;right:6px;color:#ffe0a2;font-size:13px}
 .tiles{grid-template-columns:repeat(4,1fr)}
-.tile{display:flex;align-items:center;justify-content:center;gap:5px;color:#aab6bb;font-size:15px;min-height:44px}
-.tile svg{width:16px}
-.won{background:#203b33;color:var(--mint)}
-h3{font-size:15px;margin:16px 0 8px}
+.tile{font-size:18px;padding:8px 0 5px}
+.tile svg{display:block;width:40px;height:40px;margin:auto;stroke:none}
+h3{font-size:18px;margin:16px 0 8px}
+h3:first-child{margin-top:0}
 #awards p,#daily p{margin:14px 0 4px}
-.week,#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.week,#days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .week{margin:14px 0 6px;color:var(--soft);font-size:12px}
-#days button{padding:0;min-height:40px;border:0;background:transparent;color:#bec8ce}
-#days .active{background:#25473c;color:var(--mint);font-weight:bold}
+#days button{padding:0;min-height:41px;border:0;background:transparent;color:#bec0cc;box-shadow:none}
+#days .active{background:#433623;color:#ffdfaa;font-weight:bold;box-shadow:inset 0 0 0 1px #907549}
 #days [aria-current]{text-decoration:underline;text-underline-offset:4px}
-#days [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--mint)}
+#days [aria-pressed=true]{box-shadow:inset 0 0 0 2px #e4e6f4}
 #month::first-letter{text-transform:uppercase}
 #prev,#forward{width:44px;font-size:22px}
-#now{background:transparent;color:var(--mint);border:0}
+#now{background:transparent;color:var(--gold);border:0;box-shadow:none}
 .calendar .row+.row{margin-top:5px}
+#historyTitle{margin:24px 0 10px;display:flex;align-items:center;gap:12px}
+#historyTitle:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#756446,transparent)}
+.entry{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;width:100%;padding:13px 0;gap:10px;font-size:15px;box-shadow:none}
+.entry span{flex:1}
+.entry svg:first-child,.empty svg{color:var(--gold);background:#262329;padding:9px;border-radius:6px;width:39px;height:39px}
+.entry svg:last-child{width:17px;color:var(--soft)}
+.empty{display:flex;gap:12px;align-items:center;padding:16px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#workout{margin-bottom:12px}
-#historyTitle{margin-top:24px}
-@media(max-width:370px){.hero{padding:12px}.status{gap:7px}.badge{width:78px;height:78px}#rank{font-size:19px}#ladder>div{font-size:11px}.stats{gap:10px}.calendar{padding:9px}}
+#warning{color:#ffb8ad;margin:12px 0}
+[hidden]{display:none!important}
+@media(max-width:390px){#ladder>div{font-size:13px}#title{font-size:18px}.hero{padding-inline:16px}.stats{font-size:12px}}
+@media(max-width:360px){main{padding-inline:9px}form,.calendar{padding:9px}.brand{letter-spacing:1.5px;font-size:17px}.brand svg{width:39px}#date{width:128px}#title{font-size:17px}#ladder>div{font-size:12px}#types button{font-size:12px}.collection summary{font-size:17px}.stats{gap:4px}#save{font-size:14px}}
 </style>
 <main>
 <header>
-<div class="brand"><svg viewBox="0 0 34 32"><path d="M2 27 17 4l15 23H13l5-8 2 3M8 27l9-14 6 9"/></svg>ASCENSION</div>
+<div class="brand"><svg viewBox="0 0 60 48" aria-hidden="true">
+<defs><path id="pinion" d="M27 21Q14 21 2 6Q4 19 20 25Q10 22 5 17Q9 27 21 29Q14 29 10 26Q15 34 22 33L26 28" fill="#cacbcd" stroke="#18181c" stroke-width=".7"/></defs>
+<use href="#pinion"/><use href="#pinion" transform="translate(60 0) scale(-1 1)"/>
+<ellipse cx="30" cy="8" rx="10" ry="3" stroke="#dbbd88"/>
+<path d="M30 11L19 39L30 32L41 39Z" fill="#1c1c23"/><path d="M30 17l-3 10 3 17 3-17Z" fill="#e1c087" stroke="none"/>
+</svg>ASCENSION</div>
 <details id="backup"><summary><svg viewBox="0 0 24 24"><path d="M4 13v6h16v-6M12 3v11m-4-4 4 4 4-4"/></svg>Копии</summary>
 <aside><strong>Резервная копия</strong><p>История хранится в этом браузере. Перед очисткой данных сохрани копию в «Файлы». Импорт заменит историю после подтверждения.</p>
 <div class="row"><button id="export">Экспорт</button><button id="import">Импорт</button></div>
 <input hidden id="file" type="file" accept=".json,application/json"></aside></details>
 </header>
-<section class="hero" aria-label="Общая статистика">
-<svg id="ridge" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="fade"><stop stop-color="#73e8b3" stop-opacity="0"/><stop offset="1" stop-color="#73e8b3" stop-opacity=".64"/></linearGradient></defs>
-<g stroke="url(#fade)" id="lines"></g></svg>
-<div class="status"><div id="crest"></div><div>
-<div class="eyebrow" id="level"></div><h2 id="rank"></h2><strong id="xp"></strong>
-<div class="track"><div id="bar"></div></div><small id="next"></small>
-</div></div>
-<div class="stats"><div><output id="count">0</output>Тренировки</div><div><output id="total">0</output>Минуты активности</div></div>
+<section id="hero" class="hero" aria-label="Общая статистика">
+<svg class="abbey" viewBox="0 0 360 207" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".7"/><stop offset=".55" stop-color="currentColor" stop-opacity=".34"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+ <g id="window" stroke="url(#stone)" stroke-width=".85">
+  <path d="M0 193V61Q0 32 25 14Q50 32 50 61V193" fill="url(#glass)"/>
+  <path d="M4 197V61Q4 35 25 19Q46 35 46 61V197M6 197V78Q6 64 15 56Q24 64 24 78V197M26 197V78Q26 64 35 56Q44 64 44 78V197"/>
+  <g stroke="currentColor" opacity=".39"><circle cx="25" cy="44" r="12"/><path d="M25 33Q32 37 29 40Q35 38 36 44Q34 50 29 48Q31 54 25 55Q19 54 21 48Q16 50 14 44Q16 38 21 40Q18 36 25 33Z"/><path d="M25 39l3 5-3 5-3-5Z" fill="currentColor"/></g>
+ </g>
+ <g id="aisle">
+  <use href="#window" x="-13" y="12"/><use href="#window" x="48" y="2"/>
+  <g stroke="url(#stone)" stroke-width="1">
+   <path d="M39 204V55Q39 25 12 9M46 204V55Q46 28 73 4M42 204V25L39 20L43 5L47 20L44 25V204M101 193V74Q101 26 180 0M108 195V82Q108 32 180 7M111 195V83Q111 35 180 11"/>
+   <path d="M94 194V80Q94 39 73 23M98 197V74Q98 25 159 0M100 191V76Q100 30 180 2"/>
+  </g>
+  <g stroke="currentColor" opacity=".54" stroke-width=".8"><path d="M37 59h11l-3 6h-5ZM95 80h18l-4 6H99ZM98 90h12M39 68h7"/>
+   <path fill="currentColor" d="M124 37l1 5 3 1-3 1-1 5-1-5-3-1 3-1ZM142 20v4h2l-2 1v3l-1-3-2-1h2Z"/></g>
+ </g>
+</defs>
+<use href="#aisle"/><use href="#aisle" transform="translate(360 0) scale(-1 1)"/>
+<g stroke="currentColor" opacity=".36" stroke-width=".6"><circle cx="180" cy="85" r="56"/><circle cx="180" cy="85" r="60" stroke-dasharray="1 4"/><path d="M180 14l3 9-3 9-3-9ZM113 85l7-2 7 2-7 2ZM247 85l-7-2-7 2 7 2Z" fill="currentColor"/></g>
+</svg>
+<div class="corners"></div>
+<div id="crest"></div>
+<div class="eyebrow" id="level"></div><h2 id="rank"></h2>
+<div class="xpRow"><strong id="xp"></strong><small id="next"></small></div>
+<div class="track"><div id="bar"></div></div>
+<div class="stats"><div><output id="count">0</output>Тренировки</div><i></i><div><output id="total">0</output>Минуты активности</div></div>
 </section>
 <p id="warning" role="alert" hidden></p>
 <form id="workout">
@@ -130,8 +173,8 @@ h3{font-size:15px;margin:16px 0 8px}
 <div class="actions"><button type="button" id="cancel" hidden>Отмена</button><button id="save">＋ Добавить тренировку</button></div>
 <button type="button" id="remove" hidden>Удалить тренировку</button>
 </form>
-<details class="collection"><summary>Достижения <span id="earned"></span></summary><div id="awards"></div></details>
-<details class="collection"><summary>Ангельские ранги</summary><div id="ladder"></div></details>
+<details class="collection"><summary><svg viewBox="0 0 24 24"><path d="M8 3H3Q3 12 9 12M16 3H21Q21 12 15 12M7 2H17Q17 15 12 15Q7 15 7 2ZM12 15V20M7 21H17"/></svg>Достижения <span id="earned"></span></summary><div id="awards"></div></details>
+<details class="collection"><summary><svg viewBox="0 0 24 24"><path d="M12 5 9 12 12 20 15 12ZM9 10 1 5Q2 14 10 15M15 10 23 5Q22 14 14 15M9 2H15"/></svg>Ангельские ранги</summary><div id="ladder"></div></details>
 <section class="calendar">
 <div class="row"><h2>Календарь</h2><button id="now">Сегодня</button></div>
 <div class="row"><button id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month" aria-live="polite"></strong><button id="forward" aria-label="Следующий месяц">›</button></div>
@@ -151,9 +194,23 @@ const types={
  light:['Лёгкие упражнения','M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10M3 12h4m10 0h4']
 };
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
-for(let i=0;i<29;i++){
- const y=i*4;
- $('lines').insertAdjacentHTML('beforeend','<path d="M130 '+(155+y)+' Q205 '+(110+y)+' 232 '+(76+y)+' L252 '+(86+y)+' 302 '+(20+y)+' 335 '+(60+y*.8)+' 347 '+(49+y*.8)+' 380 '+(83+y*.7)+'"/>');
+function trophy(k,j){
+ const colors=['#c0c9d6','#b0c9ed','#9ebde7','#e8bf77','#f8c46c','#fad990','#ffe4a0','#fff0bc'];
+ const palette=['#68513c',colors[j],'#fffae7','#bc9059'];
+ const glyphs=[
+ ['..222222222..','..211111113..','1111111111111','1.312212213.1','1.311222113.1','1113122213111','.11311211311.','....31113....','.....313.....','.....313.....','....21113....','...2222223...','..333333333..'],
+ ['.22222222222.','..333333333..','..1.......1..','..1.22222.1..','...1.333.1...','....1.3.1....','.....131.....','....1.3.1....','...1..3..1...','..1..333..1..','..1.22222.1..','..111111111..','.33333333333.'],
+ ['......2......','.....22......','.....211.....','...2.2113....','...221113.2..','..221111321..','..2111211113.','.21112221113.','.31122222113.','.31122.22113.','..3112.2113..','...3112113...','.....333.....']
+ ];
+ let paths='';
+ glyphs[k].forEach((line,y)=>[...line].forEach((v,x)=>{
+  if(v!=='.')paths+='<path fill="'+palette[+v]+'" d="M'+(x+4)+' '+(y+4)+'h1v1h-1z"/>';
+ }));
+ for(let i=0;i<=j;i++){
+  const x=10-j+i*2;
+  paths+='<path fill="'+colors[j]+'" d="M'+x+' 19h1v1h-1z"/>';
+ }
+ return '<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">'+paths+'</svg>';
 }
 const key='ascension.workouts.v1', date=$('date'), minutes=$('minutes');
 let entries=[], snapshot=null, editing=-1, selected, blocked=false;
@@ -325,7 +382,7 @@ function emblem(n){
  return '<svg class="badge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 57" shape-rendering="crispEdges" aria-hidden="true">'+Object.entries(paths).map(([c,d])=>'<path fill="'+c+'" d="'+d+'"/>').join('')+'</svg>';
 }
 const ranks=['Ангел','Архангел','Начало','Власть','Сила','Господство','Престол','Херувим','Серафим'];
-const floors=ranks.map((_,i)=>30*(2**i-1));
+const floors=[0,90,225,428,731,1187,1870,2895,4433];
 const badges=ranks.map((_,i)=>emblem(i));
 const targets=[[1,5,10,25,50,100,250,500],[1,5,10,25,50,100],[2,3,5,7,14]];
 function stats(rows){
@@ -346,6 +403,16 @@ function stats(rows){
 }
 function showStats(s){
  const i=s.level-1;
+ const hero=$('hero');
+ const tone=['#c7cddd','#c3d6f1','#c4d2ec','#adc9f5','#d2bef7','#eab5bc','#efc17d','#ffe0ac','#ffcf80'][i];
+ hero.style.setProperty('--tone',tone);
+ hero.style.setProperty('--glow',tone+['22','25','28','2a','30','35','38','41','4b'][i]);
+ hero.className=i>=6?'hero exalted':'hero';
+ $('ladder').innerHTML=ranks.map((name,j)=>{
+  const state=j===i?'current':j<i?'unlocked':'locked';
+  const label=j===i?'Текущий ранг':j<i?'Открыто':'Закрыто';
+  return '<div class="'+state+'">'+badges[j]+name+'<span class="sr"> '+label+'</span><small>'+floors[j]+' XP</small></div>';
+ }).join('');
  $('crest').innerHTML=badges[i];
  $('level').textContent='Уровень '+s.level;
  $('rank').textContent=ranks[i];
@@ -357,12 +424,10 @@ function showStats(s){
   const label=['Тренировки','Часы активности','Дни подряд'][k];
   return '<h3>'+label+'</h3><div class="tiles">'+group.map((n,j)=>{
    const open=s.earned[k][j];
-   const sign=open?'M5 12l5 5L20 6':'M6 10h12v10H6ZM8 10V7a4 4 0 0 1 8 0v3';
-   return '<div class="tile '+(open?'won':'')+'">'+icon(sign)+n+'<span class="sr">'+(open?' открыто':' закрыто')+'</span></div>';
+   return '<div class="tile '+(open?'won':'')+'">'+trophy(k,j)+n+'<span class="sr">'+(open?' открыто':' закрыто')+'</span></div>';
   }).join('')+'</div>';
  }).join('')+'<p>Лучшая серия — '+s.best+' дн. Перерыв не меняет рекорд.</p>';
 }
-$('ladder').innerHTML=ranks.map((r,i)=>'<div>'+badges[i]+r+'<small>'+floors[i]+' XP</small></div>').join('');
 let month=today().slice(0,7),picked='',activeDays=new Set();
 function calendarInfo(m){
  const first=new Date(m+'-01T00:00:00Z');
