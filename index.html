@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1012">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ASCENSION</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#a3f4cc;--line:#30383c;--soft:#aab6bb}
+body{margin:0;background:#0c1012;color:#f5f8f9;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,600px);margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(38px + env(safe-area-inset-bottom))}
+header,.row,button,.brand,summary{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:8px}
+header{margin-bottom:14px}
+.brand{font-size:16px;letter-spacing:3px;font-weight:750;gap:9px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{color:var(--mint);width:32px;height:32px}
+button,input,summary{color:inherit;font:inherit;min-height:44px;border-radius:12px;min-width:0}
+button,summary{cursor:pointer;touch-action:manipulation;justify-content:center;gap:7px;font-size:14px;font-weight:550}
+button,input{background:#1d2428;border:1px solid var(--line);padding:8px 11px}
+button:active{opacity:.72}
+button[aria-pressed=true]{background:#203b33;color:var(--mint);border-color:#78c7a6}
+summary{list-style:none;padding:0 10px;color:var(--soft);font-size:13px}
+summary::-webkit-details-marker{display:none}
+details{position:relative}
+aside{position:absolute;z-index:2;right:0;top:100%;width:min(310px,88vw);padding:16px;background:#1a2226;border:1px solid #444f54;border-radius:16px;box-shadow:0 15px 40px #000b}
+aside button{flex:1}
+p{margin:0;color:var(--soft);font-size:14px}
+aside p{margin:8px 0 16px}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:18px;border:1px solid #31453f;border-radius:20px;background:linear-gradient(115deg,#182324,#122622)}
+#ridge{position:absolute;right:0;bottom:0;width:100%;height:100%;z-index:-1;stroke-width:1}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:650;color:var(--mint)}
+.stats{display:flex;gap:clamp(28px,10vw,62px);margin-top:16px;flex-wrap:wrap}
+.stats div{font-size:14px;color:#d0dcd9}
+output{display:block;color:white;font-size:38px;line-height:1.15;letter-spacing:-1px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+form{margin:16px 0 24px;padding:16px;border-radius:20px;background:#151a1e;border:1px solid #252c30}
+h2{font-size:19px;letter-spacing:-.4px;margin:0;font-weight:650}
+input{font-size:16px}
+#date{width:140px;padding:6px;color:#d5dde0;text-align:center;background:transparent}
+input::-webkit-date-and-time-value{text-align:center}
+#types{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
+#types button{flex:auto}
+label{display:block;color:#cad2d6;font-weight:500;font-size:14px;margin-bottom:9px}
+#times{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:6px}
+#minutes{width:100%;text-align:center;padding:4px}
+::placeholder{color:var(--soft);opacity:1;font-size:14px}
+.actions{display:flex;gap:8px;margin-top:18px}
+#save{background:var(--mint);color:#0e221c;font-size:16px;min-height:50px;flex:1;font-weight:650;border:0}
+#history{margin:8px 0}
+.entry{background:none;border:0;border-bottom:1px solid #252c30;border-radius:0;text-align:left;width:100%;padding:13px 0;gap:10px;font-size:15px}
+.entry span{flex:1}
+small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:3px}
+.entry svg:first-child,.empty svg{color:var(--mint);background:#192925;padding:9px;border-radius:12px;width:39px;height:39px}
+.entry svg:last-child{width:17px;color:var(--soft)}
+.empty{display:flex;gap:12px;align-items:center;padding:16px 0}
+#remove{width:100%;background:none;color:#ffa9a9;margin-top:12px}
+[hidden]{display:none!important}
+#warning{color:#ffb8ad;margin:12px 0}
+@media(max-width:370px){main{padding-inline:10px}form{padding:12px}#types button{padding:7px;font-size:13px}h2{font-size:17px}#date{width:131px}.brand{letter-spacing:2px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 34 32"><path d="M2 27 17 4l15 23H13l5-8 2 3M8 27l9-14 6 9"/></svg>ASCENSION</div>
+<details id="backup"><summary><svg viewBox="0 0 24 24"><path d="M4 13v6h16v-6M12 3v11m-4-4 4 4 4-4"/></svg>Копии</summary>
+<aside><strong>Резервная копия</strong><p>История хранится в этом браузере. Перед очисткой данных сохрани копию в «Файлы». Импорт заменит историю после подтверждения.</p>
+<div class="row"><button id="export">Экспорт</button><button id="import">Импорт</button></div>
+<input hidden id="file" type="file" accept=".json,application/json"></aside></details>
+</header>
+<section class="hero" aria-label="Общая статистика">
+<svg id="ridge" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="#73e8b3" stop-opacity="0"/><stop offset="1" stop-color="#73e8b3" stop-opacity=".64"/></linearGradient></defs>
+<g stroke="url(#fade)" id="lines"></g></svg>
+<div class="eyebrow">За всё время</div>
+<div class="stats"><div><output id="count">0</output>Тренировки</div><div><output id="total">0</output>Минуты активности</div></div>
+</section>
+<p id="warning" role="alert" hidden></p>
+<form id="workout">
+<div class="row"><h2 id="title">Новая тренировка</h2><input id="date" type="date" aria-label="Дата тренировки" required></div>
+<div id="types" role="group" aria-label="Активность"></div>
+<label for="minutes">Длительность, мин</label>
+<div id="times"><input type="text" inputmode="numeric" id="minutes" pattern="[0-9]+" placeholder="Своя" required></div>
+<div class="actions"><button type="button" id="cancel" hidden>Отмена</button><button id="save">＋ Добавить тренировку</button></div>
+<button type="button" id="remove" hidden>Удалить тренировку</button>
+</form>
+<h2>История</h2>
+<div id="history"></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const types={
+ treadmill:['Беговая дорожка','M3 17h15a2 2 0 0 1 0 4H3a2 2 0 0 1 0-4ZM16 17l4-13h-6m1 4h4M5 19h1'],
+ walk:['Прогулка','M14 5a2 2 0 1 0 0-4 2 2 0 1 0 0 4M5 12l2-4 5-1 4 5 4 1M12 7l-2 7 5 3 1 5M10 14l-2 5-4 3'],
+ yoga:['Йога','M12 20C4 19 2 15 2 9c5 1 8 4 10 11Zm0 0c8-1 10-5 10-11-5 1-8 4-10 11ZM7 11q1-5 5-9 4 4 5 9'],
+ pilates:['Пилатес','M2 21h20M6 11a2 2 0 1 0-4 0 2 2 0 1 0 4 0M6 15l6 3 8-14M7 14l8-2'],
+ light:['Лёгкие упражнения','M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10M3 12h4m10 0h4']
+};
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+for(let i=0;i<29;i++){
+ const y=i*4;
+ $('lines').insertAdjacentHTML('beforeend','<path d="M130 '+(155+y)+' Q205 '+(110+y)+' 232 '+(76+y)+' L252 '+(86+y)+' 302 '+(20+y)+' 335 '+(60+y*.8)+' 347 '+(49+y*.8)+' 380 '+(83+y*.7)+'"/>');
+}
+const key='ascension.workouts.v1', date=$('date'), minutes=$('minutes');
+let entries=[], snapshot=null, editing=-1, selected, blocked=false;
+function today(){
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function validDate(s){
+ if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s)||s.startsWith('0000'))return false;
+ const d=new Date(s+'T12:00:00Z');
+ return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;
+}
+function decode(raw){
+ const data=JSON.parse(raw);
+ if(data?.app!=='ASCENSION'||data.version!==1||!Array.isArray(data.workouts))throw Error();
+ let sum=0;
+ return data.workouts.map(({type,date,minutes})=>{
+  if(typeof type!=='string'||!Object.hasOwnProperty.call(types,type)||!validDate(date)||
+    !Number.isSafeInteger(minutes)||minutes<=0||!Number.isSafeInteger(sum+=minutes))throw Error();
+  return {type,date,minutes};
+ });
+}
+function encode(rows){return JSON.stringify({app:'ASCENSION',version:1,workouts:rows})}
+function load(){
+ try{
+  snapshot=localStorage.getItem(key);
+  entries=snapshot===null?[]:decode(snapshot);
+  blocked=false;
+ }catch{
+  blocked=true;
+  $('warning').textContent='Не удалось прочитать историю. Проверь доступ к хранилищу или импортируй копию.';
+ }
+ $('warning').hidden=!blocked;
+ $('save').disabled=$('export').disabled=blocked;
+ reset();render();
+}
+function commit(rows,restore=false){
+ if(blocked&&!restore)return;
+ try{
+  if(localStorage.getItem(key)!==snapshot){
+   alert('История изменилась в другой вкладке. Проверь обновлённые записи и повтори действие.');load();return;
+  }
+  const raw=encode(rows);
+  decode(raw);
+  localStorage.setItem(key,raw);
+  snapshot=raw;entries=rows;
+ }catch{alert('Не удалось сохранить данные. Проверь свободное место и доступ к хранилищу.');return}
+ load();
+}
+function choose(type){
+ selected=type;
+ for(const b of $('types').children)b.setAttribute('aria-pressed',b.value===type);
+}
+for(const [id,[name,path]] of Object.entries(types)){
+ const b=document.createElement('button');
+ b.type='button';b.value=id;b.innerHTML=icon(path)+name;
+ b.onclick=()=>choose(id);$('types').append(b);
+}
+function highlight(){
+ for(const b of $('times').querySelectorAll('button'))b.setAttribute('aria-pressed',minutes.value===b.value);
+}
+for(const n of [10,15,20,30]){
+ const b=document.createElement('button');
+ b.type='button';b.textContent=b.value=n;
+ b.onclick=()=>{minutes.value=n;highlight()};
+ $('times').insertBefore(b,minutes);
+}
+minutes.oninput=highlight;
+function reset(i=-1){
+ editing=i;
+ const row=entries[i];
+ $('title').textContent=row?'Изменить запись':'Новая тренировка';
+ $('save').textContent=row?'Сохранить':'＋ Добавить тренировку';
+ $('cancel').hidden=$('remove').hidden=!row;
+ choose(row?.type||entries[0]?.type||'treadmill');
+ minutes.value=row?.minutes||'';highlight();
+ date.value=row?.date||today();
+}
+$('cancel').onclick=()=>reset();
+$('remove').onclick=()=>{
+ if(editing>=0&&confirm('Удалить эту тренировку из истории?'))commit(entries.filter((_,i)=>i!==editing));
+};
+$('workout').onsubmit=e=>{
+ e.preventDefault();
+ const n=Number(minutes.value);
+ if(!Number.isSafeInteger(n)||n<1){alert('Введи целое число минут больше нуля.');return}
+ if(!validDate(date.value)){alert('Проверь дату тренировки.');return}
+ const row={type:selected,date:date.value,minutes:n}, next=entries.slice();
+ if(editing<0)next.unshift(row);else next[editing]=row;
+ minutes.blur();commit(next);
+};
+const format=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+function render(){
+ $('count').textContent=entries.length;
+ $('total').textContent=entries.reduce((s,r)=>s+r.minutes,0).toLocaleString('ru-RU');
+ const list=$('history');list.textContent='';
+ if(blocked)return;
+ if(!entries.length)list.innerHTML='<div class="empty">'+icon('M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16M9 15h6m-3-3v6')+'<p>Здесь появится первая тренировка.</p></div>';
+ entries.map((r,i)=>({...r,i})).sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{
+  const [name,path]=types[r.type],b=document.createElement('button');
+  b.className='entry';
+  b.innerHTML=icon(path)+'<span>'+name+'<small>'+format.format(new Date(r.date+'T12:00:00'))+'</small></span>'+r.minutes+' мин'+icon('M4 16 16 4l4 4L8 20H4ZM14 6l4 4');
+  b.onclick=()=>{reset(r.i);$('workout').scrollIntoView({block:'center'})};
+  list.append(b);
+ });
+}
+$('export').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([encode(entries)],{type:'application/json'}));
+ link.download='ASCENSION-'+today()+'.json';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ $('backup').open=false;
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';$('backup').open=false;
+ let rows;
+ try{rows=decode(await file.text())}
+ catch{alert('Файл не является корректной копией ASCENSION. История сохранена без изменений.');return}
+ if(confirm('Записей в копии — '+rows.length+'. Заменить всю текущую историю?'))commit(rows,true);
+};
+document.addEventListener('click',e=>{if(!$('backup').contains(e.target))$('backup').open=false});
+load();
+</script>
+</html>
